@@ -20,7 +20,6 @@ import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import { Roles } from "../auth/decorators/roles.decorator.js";
 import { RolesGuard } from "../auth/roles.guard.js";
 
-@UseGuards(JwtAuthGuard)
 @Controller("books")
 export class BooksController {
   constructor(private booksService: BooksService) {}
@@ -45,14 +44,14 @@ export class BooksController {
     return this.booksService.findOne(id);
   }
 
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles("LIBRARIAN")
   @Post()
   create(@Body() body: CreateBookDto) {
     return this.booksService.create(body);
   }
 
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles("LIBRARIAN")
   @Patch(":id")
   update(
@@ -62,13 +61,14 @@ export class BooksController {
     return this.booksService.update(id, body);
   }
 
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles("LIBRARIAN")
   @Delete(":id")
   remove(@Param("id", ParseIntPipe) id: number) {
     return this.booksService.remove(id);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Post(":id/borrow")
   borrow(@Param("id", ParseIntPipe) id: number) {
     return this.booksService.borrow(id);
