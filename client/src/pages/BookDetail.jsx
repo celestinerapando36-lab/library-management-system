@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import axios from 'axios'
+import { useReadingList } from '../context/ReadingListContext'
 
 const API = import.meta.env.VITE_API_URL
 
@@ -9,6 +10,7 @@ export default function BookDetail() {
   const [book, setBook] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const { books, addBook, removeBook } = useReadingList()
 
   useEffect(() => {
     let cancelled = false
@@ -40,6 +42,7 @@ export default function BookDetail() {
   }, [id])
 
   const genreName = typeof book?.genre === 'object' ? book.genre?.name : book?.genre
+  const inList = book ? books.some((b) => (b.id ?? b._id) === book.id) : false
 
   return (
     <main className="mx-auto max-w-2xl p-6">
@@ -62,6 +65,14 @@ export default function BookDetail() {
           {genreName && <p className="mt-1 text-sm text-gray-500">{genreName}</p>}
           {book.isbn && <p className="mt-1 text-sm text-gray-500">ISBN: {book.isbn}</p>}
           {book.description && <p className="mt-4">{book.description}</p>}
+
+          <button
+            type="button"
+            onClick={() => (inList ? removeBook(book.id) : addBook(book))}
+            className="mt-6 rounded border px-4 py-2 hover:bg-gray-100"
+          >
+            {inList ? 'Remove from reading list' : 'Add to reading list'}
+          </button>
         </article>
       )}
     </main>

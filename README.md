@@ -98,6 +98,37 @@ client/src/
     GenreFilter.jsx   Genre dropdown
 ```
 
+## Reading List, Authentication and Space Booking (client)
+
+### Features
+
+- **Reading list**: add and remove books from the book detail page, with the count shown in the navbar. The list is saved in localStorage, so it survives a page refresh.
+- **Register and login** with JWT authentication.
+- **Protected route**: `/book-space` redirects to `/login` when you are not signed in.
+- **Space booking form** with a space dropdown, date, start time and end time.
+- **Guest list merge**: books a guest added to the reading list are merged into their account when they log in.
+
+### How it works
+
+**Reading list.** `ReadingListContext.jsx` uses a reducer with the actions `ADD_BOOK`, `REMOVE_BOOK` and `CLEAR_LIST`. A `useEffect` writes the list to localStorage on every change, and the starting state is read back from localStorage on load.
+
+**Authentication.** Login and register post to `/auth/login` and `/auth/register`. The `access_token` in the response is stored in localStorage and sent as a `Bearer` token on protected requests.
+
+**Protected route.** Without a token, `ProtectedRoute` redirects to `/login`.
+
+### Pages added
+
+| Path          | Page               | Access         |
+| ------------- | ------------------ | -------------- |
+| `/login`      | Login              | Public         |
+| `/register`   | Register           | Public         |
+| `/book-space` | Space booking form | Logged in only |
+
+### Known limitations
+
+- The API does not have a `/bookings` endpoint yet, so submitting the booking form returns an error. The form UI and validation are complete.
+- The list of spaces is hard-coded in `SpaceBookingPage.jsx`.
+
 ## Prisma vs a Document Database
 
 The biggest difference I noticed is that relationships are explicit and enforced. In a document database I could have nested a genre inside each book and changed nothing else. In Prisma I stored only a `genreId` and declared a `@relation`, so PostgreSQL itself rejects a book that points to a genre that doesn't exist. The trade-off is that I had to design the whole structure first and change it through migrations, instead of just saving a document with different fields.
