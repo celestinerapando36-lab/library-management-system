@@ -1,22 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { apiFetch } from '../lib/api'
 
-const SPACES = [
-  { id: 'study-room-1', name: 'Study Room 1' },
-  { id: 'study-room-2', name: 'Study Room 2' },
-  { id: 'meeting-room', name: 'Meeting Room' },
-  { id: 'computer-lab', name: 'Computer Lab' },
-]
-
-const EMPTY = { space: '', date: '', startTime: '', endTime: '' }
+const EMPTY = { spaceId: '', date: '', startTime: '', endTime: '' }
 
 export default function SpaceBookingPage() {
+  const [spaces, setSpaces] = useState([])
   const [form, setForm] = useState(EMPTY)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [loading, setLoading] = useState(false)
 
   const today = new Date().toISOString().split('T')[0]
+
+  useEffect(() => {
+    apiFetch('/spaces')
+      .then(setSpaces)
+      .catch(() => setError('Could not load spaces. Please try again.'))
+  }, [])
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -32,7 +32,11 @@ export default function SpaceBookingPage() {
 
     setLoading(true)
     try {
-      await apiFetch('/bookings', { method: 'POST', body: form, auth: true })
+      await apiFetch('/bookings', {
+        method: 'POST',
+        body: { ...form, spaceId: Number(form.spaceId) },
+        auth: true,
+      })
       setSuccess('Your space is booked.')
       setForm(EMPTY)
     } catch (err) {
@@ -51,10 +55,10 @@ export default function SpaceBookingPage() {
 
         <label className="block">
           Space
-          <select name="space" value={form.space} onChange={handleChange} required className="mt-1 w-full rounded border p-2">
+          <select name="spaceId" value={form.spaceId} onChange={handleChange} required className="mt-1 w-full rounded border p-2">
             <option value="" disabled>Choose a space</option>
-            {SPACES.map((s) => (
-              <option key={s.id} value={s.id}>{s.name}</option>
+            {spaces.map((s) => (
+              <option key={s.id} value={s.id}>{s.name} (up to {s.capacity})</option>
             ))}
           </select>
         </label>

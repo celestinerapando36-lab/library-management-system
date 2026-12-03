@@ -8,6 +8,8 @@ import { BooksModule } from './books/books.module.js';
 import { TodosModule } from './todos/todos.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module.js';
+import { BookingsModule } from './bookings/bookings.module.js';
 import { ThrottlerModule } from "@nestjs/throttler";
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -25,6 +27,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     AuthModule,
     UsersModule,
+    BorrowRequestsModule,
+    BookingsModule,
     ThrottlerModule.forRoot([
     {
       ttl: 60000,

@@ -55,6 +55,9 @@ export const ModelName = {
   Book: 'Book',
   User: 'User',
   Review: 'Review',
+  BorrowRequest: 'BorrowRequest',
+  Space: 'Space',
+  Booking: 'Booking',
   Todo: 'Todo'
 } as const
 
@@ -118,6 +121,42 @@ export const ReviewScalarFieldEnum = {
 } as const
 
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const BorrowRequestScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  dueDate: 'dueDate',
+  returnedAt: 'returnedAt',
+  fineAmount: 'fineAmount',
+  bookId: 'bookId',
+  userId: 'userId'
+} as const
+
+export type BorrowRequestScalarFieldEnum = (typeof BorrowRequestScalarFieldEnum)[keyof typeof BorrowRequestScalarFieldEnum]
+
+
+export const SpaceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  capacity: 'capacity'
+} as const
+
+export type SpaceScalarFieldEnum = (typeof SpaceScalarFieldEnum)[keyof typeof SpaceScalarFieldEnum]
+
+
+export const BookingScalarFieldEnum = {
+  id: 'id',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  status: 'status',
+  createdAt: 'createdAt',
+  spaceId: 'spaceId',
+  userId: 'userId'
+} as const
+
+export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
 
 
 export const TodoScalarFieldEnum = {

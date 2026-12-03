@@ -38,6 +38,21 @@ export type User = Prisma.UserModel
  */
 export type Review = Prisma.ReviewModel
 /**
+ * Model BorrowRequest
+ * 
+ */
+export type BorrowRequest = Prisma.BorrowRequestModel
+/**
+ * Model Space
+ * 
+ */
+export type Space = Prisma.SpaceModel
+/**
+ * Model Booking
+ * 
+ */
+export type Booking = Prisma.BookingModel
+/**
  * Model Todo
  * 
  */

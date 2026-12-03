@@ -196,6 +196,22 @@ async function main() {
     },
   });
 
+  // 6. Create bookable spaces
+  const spaces = [
+    { name: "Study Room 1", capacity: 4 },
+    { name: "Study Room 2", capacity: 4 },
+    { name: "Meeting Room", capacity: 10 },
+    { name: "Computer Lab", capacity: 20 },
+  ];
+
+  for (const sp of spaces) {
+    await prisma.space.upsert({
+      where: { name: sp.name },
+      update: { capacity: sp.capacity },
+      create: sp,
+    });
+  }
+
   console.log(
     `Seeded ${genres.length} genres, ${books.length} books, 2 users`,
   );
