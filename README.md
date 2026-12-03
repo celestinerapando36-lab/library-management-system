@@ -137,6 +137,33 @@ client/src/
 
 Loans last 14 days. Late returns are fined 0.50 per day, and any part of a day counts as a full day (see `calculateFine` in `api/src/borrow-requests/fine-calculator.ts`).
 
+### Patron pages (client)
+
+- **Request to borrow**: a button on each book page. Logged-out visitors are sent to log in first.
+- **My activity** (`/my-activity`): the patron's own borrow requests, due dates, fines and space bookings.
+
+### Librarian pages (client)
+
+These pages are visible only to users with the `LIBRARIAN` role.
+
+- **Borrow requests** (`/admin/borrow-requests`): all requests with the patron's name and email, a status filter, and Approve, Reject and Mark returned buttons. Returned books show their fine, and overdue loans are flagged.
+- **All bookings** (`/admin/bookings`): every space booking with who booked it, and a Cancel button.
+
+`LibrarianRoute` protects these pages. It redirects to `/login` when there is no token and shows "Librarians only" to patrons. The API enforces the same rule, so a patron calling the admin endpoints directly gets a 403.
+
+### Test accounts
+
+`npx prisma db seed` creates two accounts for testing:
+
+- Librarian: `librarian@library.test`
+- Patron: `patron@library.test`
+
+Passwords are set in `api/prisma/seed.ts`. Change them before any real deployment.
+
+### Tests
+
+Run `npm test` in `api/`. The fine calculator has tests for on-time and late returns.
+
 ## Prisma vs a Document Database
 
 The biggest difference I noticed is that relationships are explicit and enforced. In a document database I could have nested a genre inside each book and changed nothing else. In Prisma I stored only a `genreId` and declared a `@relation`, so PostgreSQL itself rejects a book that points to a genre that doesn't exist. The trade-off is that I had to design the whole structure first and change it through migrations, instead of just saving a document with different fields.
