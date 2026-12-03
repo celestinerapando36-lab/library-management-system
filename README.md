@@ -124,10 +124,18 @@ client/src/
 | `/register`   | Register           | Public         |
 | `/book-space` | Space booking form | Logged in only |
 
-### Known limitations
+## Borrowing and Space Booking (API)
 
-- The API does not have a `/bookings` endpoint yet, so submitting the booking form returns an error. The form UI and validation are complete.
-- The list of spaces is hard-coded in `SpaceBookingPage.jsx`.
+| Endpoint                     | Access         | Purpose                                                         |
+| ---------------------------- | -------------- | --------------------------------------------------------------- |
+| `POST /borrow-requests`      | Logged in      | Request a book                                                  |
+| `GET /borrow-requests`       | Logged in      | Patrons see their own, librarians see all                       |
+| `PATCH /borrow-requests/:id` | Librarian only | Approve, reject or return; sets `fineAmount` when returned late |
+| `GET /spaces`                | Public         | List bookable spaces                                            |
+| `POST /bookings`             | Logged in      | Book a space; returns 409 if the time overlaps                  |
+| `GET /bookings`              | Logged in      | Your bookings                                                   |
+
+Loans last 14 days. Late returns are fined 0.50 per day, and any part of a day counts as a full day (see `calculateFine` in `api/src/borrow-requests/fine-calculator.ts`).
 
 ## Prisma vs a Document Database
 
