@@ -16,6 +16,29 @@ export class BookingsService {
     return this.prisma.space.findMany({ orderBy: { name: "asc" } });
   }
 
+  findAll() {
+    return this.prisma.booking.findMany({
+      include: {
+        space: true,
+        user: { select: { id: true, name: true, email: true } },
+      },
+      orderBy: { startTime: "desc" },
+    });
+  }
+
+  async cancel(id: number) {
+    const booking = await this.prisma.booking.findUnique({ where: { id } });
+    if (!booking) throw new NotFoundException("Booking not found");
+    if (booking.status === "CANCELLED") {
+      throw new BadRequestException("Booking is already cancelled");
+    }
+    return this.prisma.booking.update({
+      where: { id },
+      data: { status: "CANCELLED" },
+      include: { space: true },
+    });
+  }
+
   findMine(userId: number) {
     return this.prisma.booking.findMany({
       where: { userId },

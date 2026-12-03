@@ -20,6 +20,7 @@ export default function RegisterPage() {
       const data = await apiFetch('/auth/register', { method: 'POST', body: form })
       localStorage.setItem('token', data.access_token)
       localStorage.setItem('userEmail', form.email)
+      localStorage.setItem('role', data.user?.role ?? 'PATRON')
       mergeGuestIntoAccount(form.email)
       navigate('/', { replace: true })
     } catch (err) {

@@ -50,7 +50,10 @@ export class BorrowRequestsService {
   findAll(user: { id: number; role: string }) {
     return this.prisma.borrowRequest.findMany({
       where: user.role === "LIBRARIAN" ? {} : { userId: user.id },
-      include: { book: true },
+      include: {
+        book: true,
+        user: { select: { id: true, name: true, email: true } },
+      },
       orderBy: { requestedAt: "desc" },
     });
   }

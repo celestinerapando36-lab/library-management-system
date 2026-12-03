@@ -21,6 +21,7 @@ export default function LoginPage() {
       const data = await apiFetch('/auth/login', { method: 'POST', body: form })
       localStorage.setItem('token', data.access_token)
       localStorage.setItem('userEmail', form.email)
+      localStorage.setItem('role', data.user?.role ?? 'PATRON')
       mergeGuestIntoAccount(form.email)
       navigate(location.state?.from || '/', { replace: true })
     } catch (err) {
